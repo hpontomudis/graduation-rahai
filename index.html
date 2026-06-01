@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan Kelas VI – SD Rahai 2025/2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:      #1B2B6B;
+            --navy-dark: #0F1A44;
+            --gold:      #C9A227;
+            --gold-lt:   #E8C547;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #0D1B4B;
+            overflow-x: hidden;
+        }
+
+        /* ── Background ──────────────────────────────────────── */
+        .bg-gradient {
+            position: fixed; inset: 0; z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, #1e3a8a 0%, transparent 70%),
+                linear-gradient(175deg, #0D1B4B 0%, #091238 100%);
+        }
+
+        #particle-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; opacity: 0.45;
+        }
+
+        /* ── Layout ──────────────────────────────────────────── */
+        .page {
+            position: relative; z-index: 1;
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 52px 20px 72px;
+        }
+
+        /* ── Header ──────────────────────────────────────────── */
+        header {
+            width: 100%; margin-bottom: 44px;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+
+        .logo-ring {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 152px; height: 152px; border-radius: 50%;
+            background: #fff;
+            box-shadow:
+                0 0 0 4px rgba(201,162,39,.45),
+                0 0 0 9px rgba(201,162,39,.14),
+                0 20px 56px rgba(0,0,0,.45);
+            margin-bottom: 28px;
+            animation: logoFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        .logo-ring img {
+            width: 132px; height: 132px;
+            border-radius: 50%; object-fit: contain;
+        }
+
+        .logo-fallback {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem; font-weight: 900;
+            color: var(--navy); letter-spacing: 2px;
+            display: none;
+        }
+
+        .chip {
+            display: inline-block;
+            background: rgba(201,162,39,.18);
+            border: 1px solid rgba(201,162,39,.38);
+            color: var(--gold-lt);
+            font-size: .68rem; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase;
+            padding: 5px 16px; border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .school-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem; font-weight: 700;
+            color: #fff; letter-spacing: 1px;
+            text-shadow: 0 2px 14px rgba(0,0,0,.4);
+        }
+
+        .gold-bar {
+            width: 64px; height: 3px; border-radius: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 18px auto;
+        }
+
+        .ann-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.22rem; color: rgba(255,255,255,.9);
+            line-height: 1.5;
+        }
+
+        .ann-year { font-size: .88rem; color: rgba(255,255,255,.55); margin-top: 6px; }
+
+        /* ── Card ────────────────────────────────────────────── */
+        .card {
+            width: 100%; max-width: 560px;
+            background: #fff; border-radius: 24px; overflow: hidden;
+            box-shadow:
+                0 28px 80px rgba(0,0,0,.38),
+                0 0 0 1px rgba(201,162,39,.2);
+        }
+
+        .card-stripe {
+            height: 5px;
+            background: linear-gradient(90deg, var(--navy-dark), var(--gold) 50%, var(--navy));
+        }
+
+        .card-body { padding: 44px 40px; }
+
+        /* ── Countdown ───────────────────────────────────────── */
+        #countdown-section { text-align: center; }
+
+        .cd-lead {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem; color: var(--navy);
+            line-height: 1.75; margin-bottom: 30px;
+        }
+
+        .cd-lead strong { color: var(--gold); }
+
+        .cd-timer {
+            display: flex; align-items: center;
+            justify-content: center; gap: 8px; flex-wrap: wrap;
+        }
+
+        .cd-block {
+            min-width: 82px; text-align: center;
+            background: linear-gradient(160deg, var(--navy-dark), var(--navy));
+            border-radius: 16px; padding: 18px 14px;
+            box-shadow: 0 8px 22px rgba(15,26,68,.28);
+        }
+
+        .cd-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.9rem; font-weight: 700;
+            color: var(--gold-lt); line-height: 1; display: block;
+        }
+
+        .cd-lbl {
+            font-size: .64rem; letter-spacing: 1.5px;
+            text-transform: uppercase; color: rgba(255,255,255,.55);
+            margin-top: 6px; display: block;
+        }
+
+        .cd-colon {
+            font-size: 2.2rem; color: #94a3b8;
+            padding-bottom: 26px; font-weight: 300;
+        }
+
+        .cd-note {
+            margin-top: 26px; padding: 13px 16px;
+            background: rgba(15,26,68,.05);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 10px 10px 0;
+            font-size: .82rem; color: #64748b;
+            text-align: left; line-height: 1.65;
+        }
+
+        /* ── Search ──────────────────────────────────────────── */
+        #search-section { text-align: center; }
+
+        .s-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--navy); margin-bottom: 6px;
+        }
+
+        .s-sub { font-size: .87rem; color: #64748b; margin-bottom: 32px; }
+
+        .field-lbl {
+            display: block; text-align: left;
+            font-size: .78rem; font-weight: 700;
+            color: var(--navy); letter-spacing: .5px;
+            margin-bottom: 8px;
+        }
+
+        .field-input {
+            width: 100%; padding: 14px 18px;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            font: 1rem 'Inter', sans-serif; color: #1a1a2e;
+            background: #f8fafc; outline: none;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+
+        .field-input:focus {
+            border-color: var(--navy); background: #fff;
+            box-shadow: 0 0 0 4px rgba(27,43,107,.1);
+        }
+
+        .field-input::placeholder { color: #a0aec0; }
+
+        .btn-primary {
+            width: 100%; margin-top: 14px; padding: 16px;
+            border: none; border-radius: 12px;
+            font: 600 1rem 'Inter', sans-serif; color: #fff; letter-spacing: .5px;
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(15,26,68,.42);
+        }
+
+        .btn-primary:active { transform: none; }
+
+        /* ── Result ──────────────────────────────────────────── */
+        #result-section { display: none; }
+
+        /* --- Found --- */
+        .result-found { text-align: center; animation: riseIn .5s ease; }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-lulus {
+            display: inline-block;
+            padding: 9px 30px; border-radius: 50px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 3px;
+            box-shadow: 0 4px 22px rgba(34,197,94,.38);
+            animation: badgePulse 2.5s ease-in-out infinite;
+            margin-bottom: 22px;
+        }
+
+        @keyframes badgePulse {
+            0%,100% { box-shadow: 0 4px 22px rgba(34,197,94,.38); }
+            50%      { box-shadow: 0 4px 36px rgba(34,197,94,.65); }
+        }
+
+        .selamat {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.4rem; font-weight: 900; line-height: 1;
+            background: linear-gradient(135deg, var(--navy-dark) 25%, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 6px;
+        }
+
+        .cong-intro { font-size: .93rem; color: #64748b; margin: 10px 0 6px; }
+
+        .student-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.95rem; font-weight: 700;
+            color: var(--navy); line-height: 1.25; margin: 10px 0 16px;
+        }
+
+        .cong-stmt { font-size: .91rem; color: #64748b; line-height: 1.75; margin-bottom: 20px; }
+
+        .gold-divider {
+            width: 56px; height: 3px; border-radius: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+        }
+
+        .quote-box {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(15,26,68,.04), rgba(201,162,39,.06));
+            border: 1px solid rgba(201,162,39,.25);
+            border-radius: 14px;
+            font-style: italic; font-size: .89rem;
+            color: #475569; line-height: 1.85; margin-bottom: 26px;
+        }
+
+        /* --- Not found --- */
+        .result-nf { text-align: center; animation: riseIn .4s ease; }
+
+        .nf-icon { font-size: 3.6rem; margin-bottom: 16px; }
+        .nf-msg  { font-size: .93rem; color: #ef4444; font-weight: 600; margin-bottom: 6px; }
+        .nf-hint { font-size: .84rem; color: #94a3b8; margin-bottom: 26px; }
+
+        /* ── Shared secondary button ──────────────────────────── */
+        .btn-secondary {
+            background: none; border: 2px solid #e2e8f0;
+            color: #64748b; padding: 10px 26px;
+            border-radius: 10px; font: 500 .85rem 'Inter', sans-serif;
+            cursor: pointer; transition: border-color .2s, color .2s;
+        }
+
+        .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+
+        /* ── Footer ──────────────────────────────────────────── */
+        footer {
+            margin-top: 40px;
+            color: rgba(255,255,255,.38);
+            font-size: .81rem; letter-spacing: .5px;
+            text-align: center;
+        }
+
+        /* ── Utils ───────────────────────────────────────────── */
+        .hidden { display: none !important; }
+
+        /* ── Responsive ──────────────────────────────────────── */
+        @media (max-width: 480px) {
+            .card-body    { padding: 30px 22px; }
+            .cd-num       { font-size: 2.2rem; }
+            .cd-block     { min-width: 70px; padding: 14px 10px; }
+            .selamat      { font-size: 2.6rem; }
+            .student-name { font-size: 1.55rem; }
+            .school-name  { font-size: 1.75rem; }
+        }
+
+        @media (max-width: 340px) {
+            .cd-block  { min-width: 58px; }
+            .cd-colon  { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<canvas id="particle-canvas"></canvas>
+
+<div class="page">
+
+    <!-- ── Header ── -->
+    <header>
+        <div class="logo-ring">
+            <img src="logo.png" alt="SD Rahai"
+                 onerror="this.style.display='none';
+                          document.querySelector('.logo-fallback').style.display='flex'">
+            <span class="logo-fallback">SR</span>
+        </div>
+        <div class="chip">Pengumuman Resmi</div>
+        <h1 class="school-name">Rahai School</h1>
+        <div class="gold-bar"></div>
+        <p class="ann-title">Pengumuman Kelulusan Siswa Kelas VI</p>
+        <p class="ann-year">Tahun Pelajaran 2025–2026</p>
+    </header>
+
+    <!-- ── Card ── -->
+    <div class="card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+
+            <!-- Countdown -->
+            <div id="countdown-section">
+                <p class="cd-lead">
+                    Pengumuman kelulusan akan dibuka pada<br>
+                    <strong>Selasa, 2 Juni 2026</strong><br>
+                    pukul <strong>15.00 WIT</strong> (GMT+9)
+                </p>
+                <div class="cd-timer">
+                    <div class="cd-block">
+                        <span class="cd-num" id="cd-h">00</span>
+                        <span class="cd-lbl">Jam</span>
+                    </div>
+                    <span class="cd-colon">:</span>
+                    <div class="cd-block">
+                        <span class="cd-num" id="cd-m">00</span>
+                        <span class="cd-lbl">Menit</span>
+                    </div>
+                    <span class="cd-colon">:</span>
+                    <div class="cd-block">
+                        <span class="cd-num" id="cd-s">00</span>
+                        <span class="cd-lbl">Detik</span>
+                    </div>
+                </div>
+                <p class="cd-note">
+                    ⏰ Halaman ini akan terbuka secara otomatis tepat pukul 15.00 WIT.
+                    Mohon tunggu dengan sabar.
+                </p>
+            </div>
+
+            <!-- Search -->
+            <div id="search-section" class="hidden">
+                <h2 class="s-title">Cek Hasil Kelulusan</h2>
+                <p class="s-sub">Masukkan NISN untuk melihat hasil kelulusan Anda</p>
+                <label class="field-lbl" for="nisn-input">Masukkan NISN Anda</label>
+                <input id="nisn-input" class="field-input" type="text"
+                       placeholder="Contoh: 3133931597"
+                       maxlength="20" inputmode="numeric" autocomplete="off">
+                <button class="btn-primary" id="btn-cari" onclick="doSearch()">
+                    🔍 &nbsp;Lihat Hasil
+                </button>
+            </div>
+
+            <!-- Result -->
+            <div id="result-section">
+                <!-- Found -->
+                <div id="result-found" class="result-found hidden">
+                    <div class="badge-lulus">✓ &nbsp;LULUS</div>
+                    <h2 class="selamat">SELAMAT!</h2>
+                    <p class="cong-intro">Selamat kepada</p>
+                    <p class="student-name" id="name-out"></p>
+                    <p class="cong-stmt">
+                        Atas kelulusan Anda dari SD Rahai<br>
+                        Tahun Pelajaran 2025–2026.
+                    </p>
+                    <div class="gold-divider"></div>
+                    <div class="quote-box">
+                        "Teruslah bertumbuh, belajar, dan menjadi berkat bagi banyak orang.
+                        Rahai School bangga atas pencapaian Anda."
+                    </div>
+                    <button class="btn-secondary" onclick="resetSearch()">← Cek NISN Lain</button>
+                </div>
+
+                <!-- Not found -->
+                <div id="result-nf" class="result-nf hidden">
+                    <div class="nf-icon">🔍</div>
+                    <p class="nf-msg">Maaf, data tidak ditemukan.</p>
+                    <p class="nf-hint">Silakan periksa kembali NISN Anda.</p>
+                    <button class="btn-secondary" onclick="resetSearch()">← Coba Lagi</button>
+                </div>
+            </div>
+
+        </div><!-- /card-body -->
+    </div><!-- /card -->
+
+    <footer>&copy; 2026 Rahai School – Grow Deeper</footer>
+
+</div><!-- /page -->
+
+<!-- ── Student data: edit students.js to update the list ── -->
+<script src="students.js"></script>
+
+<script>
+/* ── Floating particle background ─────────────────────────── */
+(function () {
+    var canvas = document.getElementById('particle-canvas');
+    var ctx = canvas.getContext('2d');
+    var W, H, pts = [];
+
+    function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    resize();
+    addEventListener('resize', resize);
+
+    for (var i = 0; i < 65; i++) {
+        pts.push({
+            x: Math.random() * 1200, y: Math.random() * 900,
+            r: Math.random() * 1.6 + 0.4,
+            speed: Math.random() * 0.28 + 0.08,
+            opacity: Math.random() * 0.55 + 0.15
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+        pts.forEach(function (p) {
+            ctx.beginPath();
+            ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(201,162,39,' + p.opacity + ')';
+            ctx.fill();
+            p.y -= p.speed;
+            if (p.y < -p.r) p.y = H + p.r;
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+
+/* ── Countdown ────────────────────────────────────────────── */
+// Graduation announcement: June 2, 2026 at 15:00 WIT (UTC+9) = 06:00 UTC
+function announcementUTC() {
+    return new Date(Date.UTC(2026, 5, 2, 6, 0, 0, 0));
+}
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+var cdTimer = null;
+
+function openSearch() {
+    clearInterval(cdTimer);
+    document.getElementById('countdown-section').classList.add('hidden');
+    document.getElementById('search-section').classList.remove('hidden');
+    document.getElementById('nisn-input').focus();
+}
+
+function tickCountdown() {
+    var diff = announcementUTC() - Date.now();
+    if (diff <= 0) { openSearch(); return; }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+}
+
+var testMode = window.location.search.indexOf('test') !== -1;
+
+if (testMode || announcementUTC() <= Date.now()) {
+    openSearch();
+} else {
+    tickCountdown();
+    cdTimer = setInterval(tickCountdown, 1000);
+}
+
+/* ── Search ───────────────────────────────────────────────── */
+var students = (typeof STUDENTS !== 'undefined') ? STUDENTS : [];
+
+function doSearch() {
+    var nisn = document.getElementById('nisn-input').value.trim();
+    if (!nisn) { document.getElementById('nisn-input').focus(); return; }
+
+    var match = null;
+    for (var i = 0; i < students.length; i++) {
+        if (students[i].nisn === nisn) { match = students[i]; break; }
+    }
+
+    document.getElementById('search-section').classList.add('hidden');
+    document.getElementById('result-section').style.display = 'block';
+
+    if (match) {
+        document.getElementById('name-out').textContent = match.name;
+        document.getElementById('result-found').classList.remove('hidden');
+        document.getElementById('result-nf').classList.add('hidden');
+        launchConfetti();
+        playGraduationSound();
+    } else {
+        document.getElementById('result-found').classList.add('hidden');
+        document.getElementById('result-nf').classList.remove('hidden');
+    }
+}
+
+function resetSearch() {
+    document.getElementById('nisn-input').value = '';
+    document.getElementById('result-section').style.display = 'none';
+    document.getElementById('result-found').classList.add('hidden');
+    document.getElementById('result-nf').classList.add('hidden');
+    document.getElementById('search-section').classList.remove('hidden');
+    document.getElementById('nisn-input').focus();
+}
+
+document.getElementById('nisn-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') doSearch();
+});
+
+/* ── Confetti ─────────────────────────────────────────────── */
+function launchConfetti() {
+    var colors = ['#C9A227', '#1B2B6B', '#ffffff', '#22c55e', '#E8C547', '#f0abfc'];
+    var end = Date.now() + 3800;
+
+    confetti({ particleCount: 110, spread: 130, origin: { y: 0.55 }, colors: colors, ticks: 320 });
+
+    (function stream() {
+        confetti({ particleCount: 5, angle: 60,  spread: 52, origin: { x: 0, y: 0.65 }, colors: colors });
+        confetti({ particleCount: 5, angle: 120, spread: 52, origin: { x: 1, y: 0.65 }, colors: colors });
+        if (Date.now() < end) requestAnimationFrame(stream);
+    })();
+}
+
+/* ── Graduation Sound (fanfare + applause, no external files) ─ */
+function playGraduationSound() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC();
+
+    var master = ctx.createGain();
+    master.gain.value = 0.55;
+    master.connect(ctx.destination);
+
+    // Triumphant fanfare: C – E – G – C (ascending major arpeggio)
+    var melody = [
+        [523.25, 0,    0.32],
+        [659.25, 0.20, 0.32],
+        [783.99, 0.40, 0.32],
+        [1046.5, 0.62, 0.70]
+    ];
+    melody.forEach(function (n) {
+        var osc = ctx.createOscillator();
+        var env = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = n[0];
+        osc.connect(env);
+        env.connect(master);
+        var t = ctx.currentTime + n[1];
+        env.gain.setValueAtTime(0, t);
+        env.gain.linearRampToValueAtTime(0.6, t + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.001, t + n[2]);
+        osc.start(t);
+        osc.stop(t + n[2] + 0.02);
+    });
+
+    // Applause begins just after the fanfare finishes
+    setTimeout(function () { playApplause(ctx, master, 4.0); }, 1000);
+}
+
+function playApplause(ctx, out, dur) {
+    var sr  = ctx.sampleRate;
+    var len = Math.floor(sr * dur);
+    var buf = ctx.createBuffer(1, len, sr);
+    var d   = buf.getChannelData(0);
+
+    // Build rhythmic noise bursts — each burst = one clap
+    var pos = 0;
+    while (pos < len) {
+        var clapLen = Math.floor(sr * 0.10);
+        for (var j = 0; j < clapLen && pos + j < len; j++) {
+            // Fast attack, exponential decay — the signature shape of a hand clap
+            var env = Math.exp(-j / (clapLen * 0.22));
+            d[pos + j] += (Math.random() * 2 - 1) * env * 0.85;
+        }
+        // ~120–160 ms between claps, slightly randomised for realism
+        pos += Math.floor(sr * (0.12 + Math.random() * 0.04));
+    }
+
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    // High-pass: remove low rumble; bandpass: centre on hand-clap frequency (~1.5–3 kHz)
+    var hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 900;
+
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 2200;
+    bp.Q.value = 0.7;
+
+    // Master envelope: fade in → hold → fade out
+    var gn = ctx.createGain();
+    var t0 = ctx.currentTime;
+    gn.gain.setValueAtTime(0, t0);
+    gn.gain.linearRampToValueAtTime(0.9, t0 + 0.25);
+    gn.gain.setValueAtTime(0.9, t0 + dur - 0.7);
+    gn.gain.linearRampToValueAtTime(0, t0 + dur);
+
+    src.connect(hp);
+    hp.connect(bp);
+    bp.connect(gn);
+    gn.connect(out);
+    src.start();
+    src.stop(t0 + dur + 0.05);
+}
+</script>
+</body>
+</html>
